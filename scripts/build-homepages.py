@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("en", "ru", "lv")
 VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 ROUTES = {
-    "vpn": "https://vpn.tolf.is/",
+    "vpn": "https://vpn.tolf.is/auth/?mode=signup&next=vpn",
     "configurator": "https://configurator.tolf.is/",
     "account-signin": "https://vpn.tolf.is/auth/?mode=signin&next=home",
     "account-create": "https://vpn.tolf.is/auth/?mode=signup&next=home",

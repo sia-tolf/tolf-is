@@ -56,7 +56,9 @@ function refreshAccountLinks() {
   const signIn = localizedRoute(TOLF.routes.accountSignIn);
   const signUp = localizedRoute(TOLF.routes.accountCreate);
   const configurator = localizedRoute(TOLF.routes.configurator);
-  const vpn = localizedRoute(TOLF.routes.vpn);
+  const vpn = localizedRoute(document.body.classList.contains("account-authenticated")
+    ? TOLF.routes.vpn
+    : "https://vpn.tolf.is/auth/?mode=signup&next=vpn");
 
   document.querySelectorAll('[data-route="vpn"]').forEach((link) => {
     link.href = vpn;
@@ -221,7 +223,7 @@ function installGuestExperience() {
     productGrid.insertBefore(configuratorCard, productGrid.firstElementChild);
   }
 
-  ["vpn", "dns"].forEach((routeName) => {
+  ["dns"].forEach((routeName) => {
     const link = productGrid.querySelector(`[data-route="${routeName}"]`);
     const card = link?.closest(".card");
     if (!link || !card) return;
@@ -308,13 +310,7 @@ function setMainAccountState(authenticated) {
   document.body.classList.toggle("account-authenticated", authenticated);
   document.body.classList.toggle("account-guest", !authenticated);
 
-  document.querySelectorAll(".protected-service .card-link").forEach((link) => {
-    if (authenticated && link.dataset.route === "vpn") {
-      link.removeAttribute("aria-disabled");
-    } else if (!authenticated) {
-      link.setAttribute("aria-disabled", "true");
-    }
-  });
+  refreshAccountLinks();
 }
 
 async function detectMainAccountState() {

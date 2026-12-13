@@ -34,6 +34,8 @@ LABELS = {
 def localized_url(url, language):
     parts = urlsplit(url)
     if parts.netloc == "vpn.tolf.is" and parts.path in ("/privacy.html", "/terms.html", "/contact.html"):
+        if parts.path == "/terms.html" and language == "ru":
+            language = "lv"
         return "https://vpn.tolf.is/" + language + parts.path
     query = dict(parse_qsl(parts.query))
     query["lang"] = language

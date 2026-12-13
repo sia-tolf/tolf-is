@@ -2,9 +2,9 @@ from html import escape
 
 LANGS = ('en', 'ru', 'lv')
 LABELS = {
- 'en': ('Back', 'Language', 'About TOLF VPN', 'Privacy', 'Terms of service', 'Company and contacts', 'Sitemap'),
- 'ru': ('Возврат', 'Язык', 'О TOLF VPN', 'Конфиденциальность', 'Условия сервиса', 'Компания и контакты', 'Карта сайта'),
- 'lv': ('Atpakaļ', 'Valoda', 'Par TOLF VPN', 'Privātums', 'Pakalpojuma noteikumi', 'Uzņēmums un kontakti', 'Vietnes karte'),
+ 'en': ('Back', 'Language', 'About TOLF VPN', 'Privacy', 'User agreement', 'Company and contacts', 'Sitemap'),
+ 'ru': ('Возврат', 'Язык', 'О TOLF VPN', 'Конфиденциальность', 'Пользовательское соглашение', 'Компания и контакты', 'Карта сайта'),
+ 'lv': ('Atpakaļ', 'Valoda', 'Par TOLF VPN', 'Privātums', 'Lietotāja līgums', 'Uzņēmums un kontakti', 'Vietnes karte'),
 }
 
 def header(lang, urls):
@@ -14,7 +14,7 @@ def header(lang, urls):
 
 def footer(lang):
  c=LABELS[lang]
- urls=[f'https://vpn.tolf.is/{lang}/',f'https://vpn.tolf.is/{lang}/privacy.html',f'https://vpn.tolf.is/{lang}/terms.html',f'https://vpn.tolf.is/{lang}/contact.html',f'https://tolf.is/{lang}/sitemap.html']
+ urls=[f'https://vpn.tolf.is/{lang}/',f'https://vpn.tolf.is/{lang}/privacy.html',f'https://vpn.tolf.is/{"en" if lang=="en" else "lv"}/terms.html',f'https://vpn.tolf.is/{lang}/contact.html',f'https://tolf.is/{lang}/sitemap.html']
  return '<footer class="public-footer">'+''.join(f'<a href="{u}">{label}</a>' for u,label in zip(urls,c[2:]))+'</footer>'
 
 def document(lang, head, content, urls, attributes='', extra=''):

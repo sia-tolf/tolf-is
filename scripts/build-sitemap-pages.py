@@ -8,9 +8,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ('en', 'ru', 'lv')
 COPY = {
-    'en': ('Sitemap', 'All main TOLF Network Suite sections: VPN, Smart DNS, configuration tools and support.', 'Home', 'Services', 'Help and company', 'TOLF Network Suite', 'TOLF VPN — pay per gigabyte', 'TOLF Configurator — VPN and DNS profiles', 'TOLF Smart DNS', 'VPN setup and help', 'Company and contacts', 'Terms of service', 'Privacy', 'XML sitemap for search engines'),
-    'ru': ('Карта сайта', 'Все основные разделы TOLF Network Suite: VPN, Smart DNS, конфигуратор и поддержка.', 'Главная', 'Сервисы', 'Помощь и компания', 'TOLF Network Suite', 'TOLF VPN — оплата за гигабайты', 'TOLF Configurator — профили VPN и DNS', 'TOLF Smart DNS', 'Настройка VPN и помощь', 'Компания и контакты', 'Условия сервиса', 'Конфиденциальность', 'XML-карта для поисковых систем'),
-    'lv': ('Vietnes karte', 'TOLF Network Suite galvenās sadaļas: VPN, Smart DNS, konfigurators un atbalsts.', 'Sākumlapa', 'Pakalpojumi', 'Palīdzība un uzņēmums', 'TOLF Network Suite', 'TOLF VPN — maksa par gigabaitiem', 'TOLF Configurator — VPN un DNS profili', 'TOLF Smart DNS', 'VPN iestatīšana un palīdzība', 'Uzņēmums un kontakti', 'Pakalpojuma noteikumi', 'Privātums', 'XML vietnes karte meklētājprogrammām'),
+    'en': ('Sitemap', 'All main TOLF Network Suite sections: VPN, Smart DNS, configuration tools and support.', 'Home', 'Services', 'Help and company', 'TOLF Network Suite', 'TOLF VPN — pay per gigabyte', 'TOLF Configurator — VPN and DNS profiles', 'TOLF Smart DNS', 'VPN setup and help', 'Company and contacts', 'User agreement', 'Privacy', 'XML sitemap for search engines'),
+    'ru': ('Карта сайта', 'Все основные разделы TOLF Network Suite: VPN, Smart DNS, конфигуратор и поддержка.', 'Главная', 'Сервисы', 'Помощь и компания', 'TOLF Network Suite', 'TOLF VPN — оплата за гигабайты', 'TOLF Configurator — профили VPN и DNS', 'TOLF Smart DNS', 'Настройка VPN и помощь', 'Компания и контакты', 'Пользовательское соглашение', 'Конфиденциальность', 'XML-карта для поисковых систем'),
+    'lv': ('Vietnes karte', 'TOLF Network Suite galvenās sadaļas: VPN, Smart DNS, konfigurators un atbalsts.', 'Sākumlapa', 'Pakalpojumi', 'Palīdzība un uzņēmums', 'TOLF Network Suite', 'TOLF VPN — maksa par gigabaitiem', 'TOLF Configurator — VPN un DNS profili', 'TOLF Smart DNS', 'VPN iestatīšana un palīdzība', 'Uzņēmums un kontakti', 'Lietotāja līgums', 'Privātums', 'XML vietnes karte meklētājprogrammām'),
 }
 
 def render(lang):
@@ -21,7 +21,7 @@ def render(lang):
     def link(url, label):
         return f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>'
     services = link(f'https://vpn.tolf.is/{lang}/', c[6]) + link(f'https://configurator.tolf.is/?lang={lang}', c[7]) + link(f'https://smartdns.tolf.is/?lang={lang}', c[8])
-    support = link(f'https://vpn.tolf.is/{lang}/guides/', {"en":"Connection guides", "ru":"Инструкции по подключению", "lv":"Savienojuma instrukcijas"}[lang]) + link(f'https://tolf.is/{lang}/why-tolf.html', {'en':'Why TOLF?', 'ru':'Почему TOLF?', 'lv':'Kāpēc TOLF?'}[lang]) + link(f'https://vpn.tolf.is/help.html?lang={lang}', c[9]) + link(f'https://vpn.tolf.is/{lang}/contact.html', c[10]) + link(f'https://vpn.tolf.is/{lang}/terms.html', c[11]) + link(f'https://vpn.tolf.is/privacy.html?lang={lang}', c[12])
+    support = link(f'https://vpn.tolf.is/{lang}/guides/', {"en":"Connection guides", "ru":"Инструкции по подключению", "lv":"Savienojuma instrukcijas"}[lang]) + link(f'https://tolf.is/{lang}/why-tolf.html', {'en':'Why TOLF?', 'ru':'Почему TOLF?', 'lv':'Kāpēc TOLF?'}[lang]) + link(f'https://vpn.tolf.is/help.html?lang={lang}', c[9]) + link(f'https://vpn.tolf.is/{lang}/contact.html', c[10]) + link(f'https://vpn.tolf.is/{"en" if lang=="en" else "lv"}/terms.html', c[11]) + link(f'https://vpn.tolf.is/privacy.html?lang={lang}', c[12])
     page = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{c[0]} — TOLF Network Suite</title><meta name="description" content="{c[1]}"><meta name="robots" content="index,follow">

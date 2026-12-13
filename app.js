@@ -45,7 +45,9 @@ function fitHeroTitle() {
 function localizedRoute(base) {
   const url = new URL(base);
   if (url.hostname === "vpn.tolf.is" && ["/privacy.html", "/terms.html", "/contact.html"].includes(url.pathname)) {
-    url.pathname = "/" + document.documentElement.lang + url.pathname;
+    const language = document.documentElement.lang;
+    const target = url.pathname === "/terms.html" && language === "ru" ? "lv" : language;
+    url.pathname = "/" + target + url.pathname;
     return url.toString();
   }
   url.searchParams.set("lang", document.documentElement.lang);

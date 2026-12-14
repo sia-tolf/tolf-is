@@ -342,7 +342,7 @@
       identity.append(name);
     }
     const label = document.createElement("span");
-    label.textContent = (language() === "ru" ? "№ " : language() === "lv" ? "Nr. " : "#") + number;
+    label.textContent = "#" + number;
     identity.append(label);
     return [login, label.textContent].filter(Boolean).join(" ");
   }

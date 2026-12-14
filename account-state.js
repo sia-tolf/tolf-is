@@ -130,9 +130,9 @@
     .account-entry { order: 1; }
     .client-identity {
       gap: 6px;
-      color: var(--text);
+      color: var(--secondary);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 400;
       white-space: nowrap;
       max-width: 24vw;
     }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>TOLF VPN</title>
+<link rel="icon" href="/tolf-logo-star.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 32px,540px);margin:clamp(20px,12vh,130px) auto}
+header,nav,header a{display:flex;align-items:center}header{justify-content:space-between;margin-bottom:24px}
+header a{font-size:19px;font-weight:650;letter-spacing:2px;color:inherit;text-decoration:none;gap:8px}
+nav,section{background:white;border:1px solid #d5d5da;border-radius:12px;padding:4px}
+button{color:inherit;background:none;border:none;padding:9px;cursor:pointer;font-size:14px;border-radius:8px}
+button[aria-pressed=true],section a:first-of-type{background:#0c3f85;color:white}
+section{padding:clamp(18px,5vw,32px);border-radius:20px}
+h1{font-size:26px;line-height:1.2;margin:0}p{margin:16px 0 24px}
+section a{display:block;color:#0c3f85;border:1px solid #0c3f85;margin-top:12px;padding:14px 8px;text-align:center;border-radius:12px;text-decoration:none;font-weight:600}
+small{display:block;color:#64646a;margin-top:20px;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#101012;color:#f5f5f7}nav,section{background:#1d1d1f;border-color:#404044}small{color:#c3c3cf}section a{border-color:#69aaff;color:#82baff}}
+</style></head>
+<body><main>
+<header><a href="/"><img src="/tolf-logo-star.svg" alt="" width="28" height="28">TOLF</a>
+<nav aria-label="Language"><button lang="en">EN</button><button lang="ru">RU</button><button lang="lv">LV</button></nav></header>
+<section>
+<h1>TOLF VPN</h1><p></p>
+<a id="web" href="https://vpn.tolf.is/auth/?mode=signup&amp;purpose=trial&amp;next=vpn">Sign up on the website</a>
+<a id="tg" href="https://t.me/tolfVPNbot">Open Telegram</a>
+<small></small>
+</section></main>
+<script>
+const copy={
+ ru:['Приглашение в TOLF VPN','Создайте аккаунт и получите 1 ГБ пробного трафика. Выберите, где вам удобнее настроить VPN.','Зарегистрироваться на сайте','Настроить через Telegram','После вашей первой оплаты пригласивший получит 5 ГБ бонусного трафика.','В ссылке нет кода приглашения. Можно зарегистрироваться без него.'],
+ en:['Your TOLF VPN invitation','Create an account to get 1 GB of trial traffic. Choose where to set up your VPN.','Sign up on the website','Set up via Telegram','The person who invited you gets 5 GB of bonus traffic after your first payment.','The invitation code is missing or malformed. You can still sign up.'],
+ lv:['Ielūgums uz TOLF VPN','Izveidojiet kontu un saņemiet 1 GB izmēģinājuma datplūsmas. Izvēlieties, kur iestatīt VPN.','Reģistrēties vietnē','Iestatīt ar Telegram','Pēc jūsu pirmā maksājuma uzaicinātājs saņems 5 GB papildu datplūsmas.','Ielūguma kods nav norādīts vai ir kļūdains. Varat reģistrēties arī bez tā.']
+};
+const params=new URLSearchParams(location.search);
+const code=params.get('code')||'';
+const valid=/^[a-zA-Z0-9_-]{24}$/.test(code);
+const buttons=document.querySelectorAll('button');
+function render(lang){
+ const t=copy[lang];
+ document.documentElement.lang=lang;
+ document.title=document.querySelector('h1').textContent=t[0];
+ document.querySelector('p').textContent=t[1];
+ const web=document.getElementById('web'),tg=document.getElementById('tg');
+ web.textContent=t[2];tg.textContent=t[3];
+ const dest=new URL('https://vpn.tolf.is/auth/?mode=signup&purpose=trial&next=vpn');
+ dest.searchParams.set('lang',lang);
+ if(valid)dest.searchParams.set('ref',code);
+ web.href=dest.href;
+ tg.href='https://t.me/tolfVPNbot'+(valid?'?start=ref_'+code:'');
+ document.querySelector('small').textContent=valid?t[4]:t[5];
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.lang===lang));
+}
+for(const b of buttons)b.onclick=()=>render(b.lang);
+let lang=params.get('lang');
+try{lang=lang||localStorage.getItem('tolfLanguage')}catch{}
+lang=lang||navigator.language.slice(0,2).toLowerCase();
+render(['ru','lv','en'].includes(lang)?lang:'en');
+</script></body></html>

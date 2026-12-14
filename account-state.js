@@ -20,9 +20,9 @@
   }
 
   const labels = {
-    en: { account: "My account", signedIn: "Signed in", logout: "Sign out", usedForSignIn: "Used to sign in", accountLabel: "Account" },
-    ru: { account: "Личный кабинет", signedIn: "Вы вошли", logout: "Выйти", usedForSignIn: "Использован для входа", accountLabel: "Аккаунт" },
-    lv: { account: "Mans konts", signedIn: "Esat pieteicies", logout: "Iziet", usedForSignIn: "Izmantots, lai pieteiktos", accountLabel: "Konts" }
+    en: { account: "My account", signedIn: "Signed in", logout: "Sign out" },
+    ru: { account: "Личный кабинет", signedIn: "Вы вошли", logout: "Выйти" },
+    lv: { account: "Mans konts", signedIn: "Esat pieteicies", logout: "Iziet" }
   };
 
   const style = document.createElement("style");
@@ -121,17 +121,45 @@
     }
 
     .authenticated-account-tooltip[hidden] { display: none !important; }
-    .authenticated-account-tooltip-account {
-      display: block;
-      margin-top: 7px;
-      padding-top: 7px;
-      border-top: 1px solid var(--line);
-      overflow-wrap: anywhere;
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--secondary);
+    .account-entry, .client-identity {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
     }
-    .authenticated-account-tooltip-account[hidden] { display: none !important; }
+    .account-entry { order: 1; }
+    .client-identity {
+      gap: 6px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      max-width: 24vw;
+    }
+    .client-identity[hidden] { display: none; }
+    .client-identity bdi { overflow: hidden; text-overflow: ellipsis; }
+    .client-identity span { flex: none; }
+    @media (max-width: 940px) {
+      .account-entry { flex-direction: column; gap: 3px; }
+      .client-identity { font-size: 14px; max-width: 100%; }
+      html[data-tolf-ui="home"] .account-entry .authenticated-account-status { flex: none; }
+    }
+    @media (min-width: 701px) and (max-width: 800px) {
+      .account-entry { flex: 0 0 155px; }
+      body.account-authenticated .top-actions { flex: 1; min-width: 0; justify-content: flex-end; }
+      .authenticated-account:not([hidden]) { display: contents; }
+      .top-actions .language { order: 2; }
+      .authenticated-account-logout { order: 3; }
+    }
+    @media (max-width: 350px) {
+      html[data-tolf-ui="home"] .account-entry .authenticated-account-status { padding: 0 2px; font-size: 12px; }
+    }
+    @media (max-width: 700px) {
+      html[data-tolf-ui="home"] body.account-authenticated .topbar-inner { grid-template-rows: auto auto; }
+      html[data-tolf-ui="home"] body.account-authenticated .top-actions { align-items: flex-end; }
+      .account-entry { flex: 1; padding-top: 3px; }
+      .account-entry .authenticated-account-status { width: 100%; }
+    }
 
     .authenticated-account-status:focus-visible {
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
@@ -278,17 +306,20 @@
   const tooltipState = document.createElement("span");
   tooltipState.className = "authenticated-account-tooltip-state";
 
-  const tooltipAccount = document.createElement("span");
-  tooltipAccount.className = "authenticated-account-tooltip-account";
-  tooltipAccount.hidden = true;
-  tooltip.append(tooltipName, tooltipState, tooltipAccount);
+  tooltip.append(tooltipName, tooltipState);
   status.append(statusName, tooltip);
 
   const logout = document.createElement("button");
   logout.type = "button";
   logout.className = "authenticated-account-logout";
 
-  controls.append(status, logout);
+  const entry = document.createElement("div");
+  entry.className = "account-entry";
+  const identity = document.createElement("span");
+  identity.className = "client-identity";
+  identity.setAttribute("data-user-content", "");
+  entry.append(identity, status);
+  controls.append(entry, logout);
   topActions.appendChild(controls);
 
   let accountData = null;
@@ -299,40 +330,21 @@
       : "en";
   }
 
-  function accountName(data) {
-    const candidates = [
-      data?.display_name,
-      data?.displayName,
-      data?.name,
-      data?.username,
-      data?.vpn?.username,
-      data?.user?.display_name,
-      data?.user?.displayName,
-      data?.user?.name,
-      data?.user?.username
-    ];
-
-    return candidates.find(value => typeof value === "string" && value.trim())?.trim() || "";
-  }
-
-  function compactAccountName(name) {
-    if (!name) return "";
-    const compact = name.replace(/^user_/i, "");
-    return compact || name;
-  }
-
-  // Contract: /me.currentPasskey is provided by the server for this session.
-  // Never infer a current key from key-list ordering, device name or browser storage.
-  function currentPasskeyName(data) {
-    const value = data?.currentPasskey?.name;
-    return typeof value === "string" && value.trim() ? value.trim() : "";
-  }
-
-  function compactPasskeyName(name) {
-    if (!name) return "";
-    const trimmed = name.trim();
-    const match = trimmed.match(/^TOLF[\s\-–—_:·./|#]+(.+)$/i);
-    return match?.[1]?.trim() || trimmed;
+  function renderIdentity(data) {
+    const login = typeof data?.username === "string" ? data.username.trim() : "";
+    const number = Number.isSafeInteger(data?.number) && data.number >= 0 ? data.number : null;
+    identity.replaceChildren();
+    identity.hidden = number === null;
+    if (identity.hidden) return "";
+    if (login) {
+      const name = document.createElement("bdi");
+      name.textContent = login;
+      identity.append(name);
+    }
+    const label = document.createElement("span");
+    label.textContent = (language() === "ru" ? "№ " : language() === "lv" ? "Nr. " : "#") + number;
+    identity.append(label);
+    return [login, label.textContent].filter(Boolean).join(" ");
   }
 
   function refreshLabels() {
@@ -341,17 +353,11 @@
       setSmartDnsAccess(true);
     }
     const copy = labels[lang];
-    const fullName = accountName(accountData);
-    const keyName = currentPasskeyName(accountData);
-    const displayName = keyName ? compactPasskeyName(keyName) : (fullName ? compactAccountName(fullName) : copy.account);
-    const tooltipFullName = keyName || fullName || copy.account;
-
+    const client = renderIdentity(accountData);
     statusName.textContent = copy.account;
     status.href = "https://vpn.tolf.is/account/?lang=" + lang;
-    tooltipName.textContent = tooltipFullName;
-    tooltipState.textContent = keyName ? copy.usedForSignIn : copy.signedIn;
-    tooltipAccount.hidden = !keyName || !fullName;
-    tooltipAccount.textContent = keyName && fullName ? `${copy.accountLabel}: ${fullName}` : "";
+    tooltipName.textContent = client || copy.account;
+    tooltipState.textContent = copy.signedIn;
     status.setAttribute("aria-label", copy.account);
     logout.textContent = copy.logout;
   }
@@ -372,8 +378,7 @@
     statusName.textContent = "";
     tooltipName.textContent = "";
     tooltipState.textContent = "";
-    tooltipAccount.textContent = "";
-    tooltipAccount.hidden = true;
+    renderIdentity(null);
     logout.textContent = "";
     signIn.hidden = false;
     signUp.hidden = false;

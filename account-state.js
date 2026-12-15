@@ -157,7 +157,11 @@
     @media (max-width: 700px) {
       html[data-tolf-ui="home"] body.account-authenticated .topbar-inner { grid-template-rows: auto auto; }
       html[data-tolf-ui="home"] body.account-authenticated .top-actions,
-      html[data-tolf-ui="home"] .top-actions:has(.authenticated-account:not([hidden])) { align-items: flex-end; }
+      html[data-tolf-ui="home"] .top-actions:has(.authenticated-account:not([hidden])) {
+        align-items: flex-end;
+        position: relative;
+        top: -6px;
+      }
       .account-entry { flex: 1; padding-top: 3px; }
       .account-entry .authenticated-account-status { width: 100%; }
     }

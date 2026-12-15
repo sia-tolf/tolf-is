@@ -229,8 +229,12 @@
         grid-column: 2;
         grid-row: 1;
         justify-self: end;
-        align-self: auto;
-        translate: 0 -6px;
+        align-self: flex-end;
+      }
+
+      html[data-tolf-ui="home"] .top-actions:has(.client-identity:not([hidden])) > .language {
+        position: relative;
+        bottom: 18px;
       }
 
       body.account-authenticated .authenticated-account:not([hidden]) {

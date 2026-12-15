@@ -160,7 +160,7 @@
       html[data-tolf-ui="home"] .top-actions:has(.authenticated-account:not([hidden])) {
         align-items: flex-end;
         position: relative;
-        top: -9px;
+        top: -11px;
       }
       .account-entry { flex: 1; padding-top: 3px; }
       .account-entry .authenticated-account-status { width: 100%; }

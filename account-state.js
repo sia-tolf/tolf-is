@@ -229,7 +229,7 @@
         grid-column: 2;
         grid-row: 1;
         justify-self: end;
-        align-self: center;
+        align-self: auto;
       }
 
       body.account-authenticated .authenticated-account:not([hidden]) {

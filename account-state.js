@@ -230,6 +230,7 @@
         grid-row: 1;
         justify-self: end;
         align-self: auto;
+        translate: 0 -6px;
       }
 
       body.account-authenticated .authenticated-account:not([hidden]) {

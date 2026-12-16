@@ -106,7 +106,6 @@ function setLanguage(lang) {
     else button.removeAttribute("aria-current");
   });
 
-  try { localStorage.setItem("tolf-language", lang); } catch {}
   fitHeroTitle();
   refreshAccountLinks();
 }
@@ -365,6 +364,41 @@ function tightenHeroSpacing() {
   }
 }
 
+// Older versions wrote tolf-language on every load, including the English default.
+const preferenceKey = "tolf-manual-language";
+let manualChoice = false;
+function preferredLanguage() {
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (["en", "lv", "ru"].includes(saved)) return saved;
+    const legacy = localStorage.getItem("tolf-language");
+    if (legacy === "ru" || legacy === "lv") return legacy;
+  } catch {}
+  return null;
+}
+
+async function chooseHomeLanguage() {
+  let language = preferredLanguage();
+  if (!language) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    try {
+      const response = await fetch(TOLF.api + "/client-country", {
+        credentials: "omit", cache: "no-store", signal: controller.signal
+      });
+      if (!response.ok) return;
+      const { countryCode } = await response.json();
+      language = countryCode === "LV" ? "lv" :
+        ["RU", "KZ", "UA", "BY"].includes(countryCode) ? "ru" : "en";
+    } catch { return; }
+    finally { clearTimeout(timeout); }
+  }
+  if (manualChoice || language === "en") return;
+  const target = new URL(window.location.href);
+  target.pathname = "/" + language + "/";
+  window.location.replace(target.pathname + target.search + target.hash);
+}
+
 // Every language has a crawlable URL. Preserve campaign parameters and anchors.
 for (const [lang, link] of Object.entries(langButtons)) {
   const destination = new URL(link.href);
@@ -375,7 +409,8 @@ for (const [lang, link] of Object.entries(langButtons)) {
   destination.hash = window.location.hash;
   link.href = destination.href;
   link.addEventListener("click", () => {
-    try { localStorage.setItem("tolf-language", lang); } catch {}
+    manualChoice = true;
+    try { localStorage.setItem(preferenceKey, lang); } catch {}
   });
 }
 
@@ -399,6 +434,7 @@ if (isHomeAlias && requestedLanguage) {
   window.history.replaceState({}, "", url.pathname + url.search + url.hash);
 }
 
+if (isHomeAlias && !requestedLanguage) chooseHomeLanguage();
 installGuestExperience();
 setLanguage(document.documentElement.lang);
 

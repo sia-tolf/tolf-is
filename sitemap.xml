@@ -63,4 +63,25 @@
     <xhtml:link rel="alternate" hreflang="lv" href="https://tolf.is/lv/why-tolf.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tolf.is/en/why-tolf.html" />
   </url>
+  <url>
+    <loc>https://tolf.is/en/architecture.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tolf.is/en/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tolf.is/ru/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="lv" href="https://tolf.is/lv/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tolf.is/en/architecture.html" />
+  </url>
+  <url>
+    <loc>https://tolf.is/ru/architecture.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tolf.is/en/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tolf.is/ru/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="lv" href="https://tolf.is/lv/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tolf.is/en/architecture.html" />
+  </url>
+  <url>
+    <loc>https://tolf.is/lv/architecture.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tolf.is/en/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tolf.is/ru/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="lv" href="https://tolf.is/lv/architecture.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tolf.is/en/architecture.html" />
+  </url>
 </urlset>

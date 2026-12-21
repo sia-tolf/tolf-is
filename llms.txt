@@ -12,6 +12,8 @@
 
 ## Help and official information
 
+- [Architecture documentation](https://tolf.is/en/architecture.html): Control and data planes, connection profiles, routing, DNS and observability.
+
 - [VPN setup guides](https://vpn.tolf.is/en/guides/): Connection instructions and supported devices.
 - [Company and contacts](https://vpn.tolf.is/en/contact.html): Legal service provider and current contact details.
 - [User agreement](https://vpn.tolf.is/en/terms.html): Service terms.

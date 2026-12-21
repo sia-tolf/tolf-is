@@ -11,6 +11,7 @@ import runpy
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from structured_data import homepage_jsonld
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("en", "ru", "lv")
@@ -116,17 +117,7 @@ def render(source, language, metadata):
         result = re.sub(r'<meta ' + re.escape(selector) + r' content="[^"]*">', '<meta ' + selector + ' content="' + html.escape(value, quote=True) + '">', result, count=1)
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="https://tolf.is/{lang}/">' for lang in LANGUAGES)
     result = result.replace('<link rel="canonical" href="https://tolf.is/">', f'<link rel="canonical" href="{canonical}">\n{alternates}\n<link rel="alternate" hreflang="x-default" href="https://tolf.is/en/">')
-    structured = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": canonical + "#webpage",
-        "url": canonical,
-        "name": title,
-        "description": description,
-        "inLanguage": language,
-        "isPartOf": {"@type": "WebSite", "@id": "https://tolf.is/#website", "url": "https://tolf.is/", "name": "TOLF Network Suite"},
-    }
-    result = result.replace('</head>', f'<meta property="og:locale" content="{LABELS[language]["locale"]}">\n<script type="application/ld+json">{json.dumps(structured, ensure_ascii=False)}</script>\n</head>', 1)
+    result = result.replace('</head>', f'<meta property="og:locale" content="{LABELS[language]["locale"]}">\n{homepage_jsonld(language, title, description)}\n</head>', 1)
     return result
 
 

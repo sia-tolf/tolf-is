@@ -1,0 +1,26 @@
+# TOLF Network Suite
+
+> TOLF provides VPN access, encrypted Smart DNS and a free VPN and DNS profile configurator. The service provider is SIA TOLF, registered in Latvia.
+
+## Main services
+
+- [TOLF Network Suite](https://tolf.is/en/): Overview of TOLF services.
+- [TOLF VPN](https://vpn.tolf.is/en/): VPN access and traffic-based billing.
+- [TOLF Smart DNS](https://smartdns.tolf.is/): Encrypted DNS service, distinct from a full VPN.
+- [TOLF Configurator](https://configurator.tolf.is/): Free VPN and DNS profile configuration tool.
+- [Why TOLF?](https://tolf.is/en/why-tolf.html): How traffic billing, trial access and connection options work.
+
+## Help and official information
+
+- [VPN setup guides](https://vpn.tolf.is/en/guides/): Connection instructions and supported devices.
+- [Company and contacts](https://vpn.tolf.is/en/contact.html): Legal service provider and current contact details.
+- [User agreement](https://vpn.tolf.is/en/terms.html): Service terms.
+- [Privacy policy](https://vpn.tolf.is/en/privacy.html): Privacy information.
+- [Sitemap](https://tolf.is/en/sitemap.html): Public sections of the website.
+- [XML sitemap](https://tolf.is/sitemap.xml): Indexable pages and language alternates.
+
+## Languages
+
+- [English](https://tolf.is/en/)
+- [Русский](https://tolf.is/ru/)
+- [Latviešu](https://tolf.is/lv/)

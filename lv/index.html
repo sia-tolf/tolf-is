@@ -1,195 +1,11 @@
-<!DOCTYPE html>
-<html lang="lv" data-tolf-ui="home">
+<!doctype html>
+<html lang="lv" data-tolf-ui="suite">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="light dark" name="color-scheme"/>
-<meta content="#f5f5f7" name="theme-color"/>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
 <title>TOLF Network Suite — VPN, Smart DNS un konfigurators</title>
-
-
-
-
-
-<meta content="index,follow" name="robots"/>
-
-<link href="/styles.css?v=public-pricing-20261118" rel="stylesheet"/>
-<style>
-.brand { gap: 8px; }
-.brand-mark {
-  display: block;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-}
-.product-grid { align-items: stretch; }
-.card { min-height: 0; }
-@media (min-width: 801px) {
-  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; }
-  .product-grid > .card { height: 100%; }
-  .product-grid > .card .card-link { margin-top: auto; padding-top: 24px; }
-}
-.hero { padding: 40px 0 48px; }
-#products { padding-bottom: 48px; }
-#supported-systems { padding-bottom: 46px; }
-.language :is(button, a).active {
-  color: var(--text);
-  background: #d9d9df;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.10);
-}
-.signup-link {
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 11px;
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line-strong));
-  border-radius: 10px;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.signup-link:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
-}
-
-.smart-dns-requirement {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-top: 18px;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: var(--soft);
-  color: var(--secondary);
-  font-size: 13px;
-  font-weight: 560;
-}
-.smart-dns-card:not(.smart-dns-enabled) .smart-dns-link {
-  color: var(--tertiary);
-  cursor: default;
-  pointer-events: none;
-}
-.smart-dns-card.smart-dns-enabled .smart-dns-requirement {
-  display: none;
-}
-.supported-panel {
-  padding: 28px 30px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.supported-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 20px;
-}
-.supported-head h2 {
-  margin: 0;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-weight: 650;
-}
-.supported-head p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--secondary);
-  text-align: right;
-  font-size: 16px;
-}
-.supported-os {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.supported-os div {
-  padding: 12px 14px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--soft);
-  text-align: center;
-  font-size: 16px;
-  font-weight: 580;
-}
-.supported-note {
-  margin: 14px 0 0;
-  color: var(--secondary);
-  font-size: 14px;
-}
-.account-panel { padding: 32px; }
-.account-features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 26px;
-  margin-top: 28px;
-  border: 0;
-}
-.account-feature,
-.account-feature + .account-feature {
-  padding: 0;
-  border: 0;
-}
-.account-feature strong {
-  margin-bottom: 7px;
-  font-size: 17px;
-}
-.account-feature span { display: block; }
-.account-bottom { margin-top: 24px; }
-@media (prefers-color-scheme: dark) {
-  .language :is(button, a).active {
-    background: #3a3a3c;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
-  }
-}
-@media (max-width: 800px) {
-  .hero { padding: 40px 0 46px; }
-  #products { padding-bottom: 42px; }
-  #supported-systems { padding-bottom: 42px; }
-  .account-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-}
-@media (max-width: 520px) {
-  .hero { padding: 36px 0 42px; }
-  html[lang="ru"] h1 { font-size: clamp(40px, 11.5vw, 46px); letter-spacing: -0.055em; }
-  .signup-link { min-height: 34px; padding: 0 6px; font-size: 13px; }
-  #products { padding-bottom: 34px; }
-  #supported-systems { padding-bottom: 34px; }
-  .supported-panel { padding: 23px; border-radius: 20px; }
-  .supported-head { display: block; margin-bottom: 17px; }
-  .supported-head p { margin-top: 10px; text-align: left; }
-  .supported-os { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .supported-os div { padding: 11px 10px; }
-  .account-panel { padding: 25px; }
-  .account-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
-  .account-feature,
-  .account-feature + .account-feature { padding: 0; border: 0; }
-}
- .product-title{width:100%;text-align:center;} .product-title span{display:block;}
-</style>
-<link rel="stylesheet" href="/tolf-buttons.20260917-3.css?v=language-links-20261118">
-<script defer src="/tolf-wordmark.20260917-3.js"></script>
-<link rel="stylesheet" href="/tolf-header.20260919-1.css?v=language-links-20261118">
-<style>
-.tg-entry {
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
-  gap:16px 32px; margin-top:18px; padding:16px;
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  text-align:center; text-decoration:none; color:var(--text);
-}
-.tg-entry:hover { border-color:var(--accent); }
-.tg-entry:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-.tg-entry strong {
-  display:block; padding:14px 20px; border-radius:15px; background:#08689c;
-  color:white; font-size:clamp(16px,2vw,20px); line-height:1.3; font-weight:650;
-}
-.tg-entry:hover strong { background:#075780; }
-.tg-entry small { display:block; margin-top:9px; color:var(--secondary); font-size:16px; }
-.tg-entry img { display:block; width:148px; height:auto; border-radius:10px; }
-</style>
-<link rel="stylesheet" href="/freedom.css?v=mobile-chat-position-20261119">
+<link rel="icon" href="/tolf-logo-star.svg">
 <meta name="description" content="VPN ar maksu par gigabaitiem, šifrēts Smart DNS un bezmaksas VPN un DNS profilu konfigurators jūsu ierīcēm.">
 <link rel="canonical" href="https://tolf.is/lv/">
 <link rel="alternate" hreflang="en" href="https://tolf.is/en/">
@@ -201,87 +17,60 @@
 <meta property="og:title" content="TOLF Network Suite — VPN, Smart DNS un konfigurators">
 <meta property="og:description" content="VPN ar maksu par gigabaitiem, šifrēts Smart DNS un bezmaksas VPN un DNS profilu konfigurators jūsu ierīcēm.">
 <script id="tolf-search-metadata" type="application/json">{"en": ["TOLF Network Suite — VPN, Smart DNS and configuration tools", "TOLF brings together VPN access, encrypted Smart DNS and a free VPN and DNS profile configurator for your devices."], "ru": ["TOLF Network Suite — VPN, Smart DNS и конфигуратор", "VPN с оплатой за гигабайты, зашифрованный Smart DNS и бесплатный конфигуратор профилей VPN и DNS для ваших устройств."], "lv": ["TOLF Network Suite — VPN, Smart DNS un konfigurators", "VPN ar maksu par gigabaitiem, šifrēts Smart DNS un bezmaksas VPN un DNS profilu konfigurators jūsu ierīcēm."]}</script>
-<script defer src="/search-metadata.js?v=public-pricing-20261118"></script>
+<link rel="stylesheet" href="/suite.css?v=20261231-1">
+<script defer src="/suite.js?v=20261231-1"></script>
+<script defer src="/chatwoot-support.js?v=persistent-notice-20261109"></script>
 <meta property="og:locale" content="lv_LV">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://tolf.is/lv/#webpage", "url": "https://tolf.is/lv/", "name": "TOLF Network Suite — VPN, Smart DNS un konfigurators", "description": "VPN ar maksu par gigabaitiem, šifrēts Smart DNS un bezmaksas VPN un DNS profilu konfigurators jūsu ierīcēm.", "inLanguage": "lv", "isPartOf": {"@type": "WebSite", "@id": "https://tolf.is/#website", "url": "https://tolf.is/", "name": "TOLF Network Suite", "publisher": {"@id": "https://tolf.is/#organization"}, "inLanguage": ["en", "ru", "lv"]}, "about": [{"@id": "https://tolf.is/#organization"}, {"@id": "https://tolf.is/#vpn"}, {"@id": "https://tolf.is/#smart-dns"}, {"@id": "https://tolf.is/#configurator"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://tolf.is/#organization", "name": "TOLF", "legalName": "SIA TOLF", "alternateName": "TOLF Network Suite", "url": "https://tolf.is/", "description": "VPN ar maksu par gigabaitiem, šifrēts Smart DNS un bezmaksas VPN un DNS profilu konfigurators jūsu ierīcēm.", "logo": "https://tolf.is/tolf-logo-star.svg", "identifier": {"@type": "PropertyValue", "propertyID": "Latvian company registration number", "value": "40203551237"}, "address": {"@type": "PostalAddress", "streetAddress": "Brīvības iela 101–6", "addressLocality": "Rīga", "postalCode": "LV-1001", "addressCountry": "LV"}, "email": "support@tolf.is", "telephone": "+372 698 0470", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tolf.is", "telephone": "+372 698 0470", "url": "https://vpn.tolf.is/en/contact.html"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://tolf.is/#vpn", "name": "TOLF VPN", "url": "https://vpn.tolf.is/en/", "serviceType": "VPN", "provider": {"@id": "https://tolf.is/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://tolf.is/#smart-dns", "name": "TOLF Smart DNS", "url": "https://smartdns.tolf.is/", "serviceType": "Encrypted DNS", "provider": {"@id": "https://tolf.is/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://tolf.is/#configurator", "name": "TOLF Configurator", "url": "https://configurator.tolf.is/", "serviceType": "VPN and DNS profile configuration", "provider": {"@id": "https://tolf.is/#organization"}}</script>
-<link rel="stylesheet" href="/segmented-controls.css?v=20261127-selected-hover"></head>
+</head>
 <body>
-<header class="topbar">
-<div class="shell topbar-inner">
-<a aria-label="TOLF sākumlapa" class="brand" href="/lv/"><img class="brand-mark" src="/tolf-logo-star.svg?v=20260921-eight-ray" alt="" aria-hidden="true">TOLF</a>
-<p class="freedom-motto" lang="en"><img src="/assets/tolf-freedom-signature.svg" alt="Tolf is freedom" width="2072" height="600" fetchpriority="high"></p>
-<div class="top-actions">
-<nav aria-label="Valoda" class="tolf-language language">
-<a id="lang-en" href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
-<a id="lang-ru" href="/ru/" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
-<a id="lang-lv" href="/lv/" lang="lv" hreflang="lv" aria-label="Latviešu" class="active" aria-current="page">LV</a>
-</nav>
-<a class="account-link" data-en="Sign in" data-lv="Pieteikties" data-ru="Войти" href="https://vpn.tolf.is/auth/?mode=signin&amp;next=home">Pieteikties</a>
-<a class="signup-link" data-en="Sign up" data-lv="Reģistrēties" data-ru="Регистрация" href="https://vpn.tolf.is/auth/?mode=signup&amp;next=home">Reģistrēties</a>
-</div>
-</div>
-</header>
-<main>
-<section class="hero">
-<div class="shell">
-<p class="eyebrow" data-en="TOLF Network Suite" data-lv="TOLF Network Suite" data-ru="TOLF Network Suite">TOLF Network Suite</p>
-<h1 data-en="Your network&lt;br&gt;Your devices&lt;br&gt;Your control" data-lv="Jūsu tīkls&lt;br&gt;Jūsu ierīces&lt;br&gt;Jūsu kontrole" data-ru="Ваша сеть&lt;br&gt;Ваши устройства&lt;br&gt;Ваш контроль">Jūsu tīkls<br>Jūsu ierīces<br>Jūsu kontrole</h1>
-<p class="hero-copy" data-en="Private networking tools designed to stay simple." data-lv="Privātā tīkla rīki, kas veidoti vienkāršai lietošanai." data-ru="Сетевые инструменты, в которых всё необходимое остаётся простым.">Privātā tīkla rīki, kas veidoti vienkāršai lietošanai.</p>
-<div class="why-tolf-action"><a class="why-tolf-button" href="/lv/why-tolf.html" data-why-link data-en="Why TOLF?" data-ru="Почему TOLF?" data-lv="Kāpēc TOLF?">Kāpēc TOLF?</a></div>
-<a class="tg-entry" href="https://t.me/TolfVPNBot?start=site">
-  <span><strong data-en="Set up VPN via Telegram" data-lv="Iestatīt VPN lietotnē Telegram" data-ru="Настроить VPN через Telegram">Iestatīt VPN lietotnē Telegram</strong><small>@TolfVPNBot</small></span>
-  <img src="/assets/tolf-telegram-site.png" width="148" height="148" alt="">
-</a>
-</div>
-</section>
-<section class="section" id="products">
-<div class="shell">
-<div class="section-heading">
-<h2 data-en="Network tools" data-lv="Tīkla rīki" data-ru="Сетевые инструменты">Tīkla rīki</h2>
-<p data-en="Use only what you need. Each service works on its own and fits into one TOLF account." data-lv="Izmantojiet tikai to, kas nepieciešams. Katrs pakalpojums darbojas patstāvīgi un ir pieejams vienā TOLF kontā." data-ru="Используйте только то, что нужно. Каждый сервис работает самостоятельно и входит в единый аккаунт TOLF.">Izmantojiet tikai to, kas nepieciešams. Katrs pakalpojums darbojas patstāvīgi un ir pieejams vienā TOLF kontā.</p>
-</div>
-<div class="product-grid">
-<article class="card"><div class="product-heading"><h3 class="product-title"><span>TOLF</span><span>VPN</span></h3></div><p data-en="Connect to the TOLF network and manage access for your devices." data-lv="Pievienojieties TOLF tīklam un pārvaldiet piekļuvi savām ierīcēm." data-ru="Подключитесь к сети TOLF и управляйте доступом для своих устройств.">Pievienojieties TOLF tīklam un pārvaldiet piekļuvi savām ierīcēm.</p><a class="payment-info-link" data-payment-overview href="https://vpn.tolf.is/lv/" data-en="How pricing works" data-ru="Как устроена оплата" data-lv="Kā darbojas apmaksa">Kā darbojas apmaksa</a><a class="payment-info-link" data-guides-link href="https://vpn.tolf.is/lv/guides/" data-en="Connection guides" data-ru="Инструкции по подключению" data-lv="Savienojuma instrukcijas">Savienojuma instrukcijas</a><a class="card-link" data-en="Open VPN &lt;span class='arrow'&gt;→&lt;/span&gt;" data-lv="Atvērt VPN &lt;span class='arrow'&gt;→&lt;/span&gt;" data-route="vpn" data-ru="Открыть VPN &lt;span class='arrow'&gt;→&lt;/span&gt;" href="https://vpn.tolf.is/auth/?mode=signup&amp;next=vpn&amp;lang=lv">Atvērt VPN <span class='arrow'>→</span></a></article>
-<article class="card"><div class="product-heading"><h3 class="product-title"><span>TOLF</span><span>Configurator</span></h3></div><p data-en="Set up a VPN connection or DNS on your device. Enter the settings to create a profile you can download and install. Wi-Fi profiles are being prepared." data-lv="Iestatiet VPN savienojumu vai DNS savā ierīcē. Ievadiet parametrus — konfigurators izveidos lejupielādējamu un instalējamu profilu. Wi-Fi profili tiek gatavoti." data-ru="Настройте подключение к VPN или DNS на своём устройстве. Укажите параметры — конфигуратор создаст готовый профиль для скачивания и установки. Профили Wi-Fi готовятся.">Iestatiet VPN savienojumu vai DNS savā ierīcē. Ievadiet parametrus — konfigurators izveidos lejupielādējamu un instalējamu profilu. Wi-Fi profili tiek gatavoti.</p><a class="card-link" data-en="Open Configurator &lt;span class='arrow'&gt;→&lt;/span&gt;" data-lv="Atvērt konfiguratoru &lt;span class='arrow'&gt;→&lt;/span&gt;" data-route="configurator" data-ru="Открыть конфигуратор &lt;span class='arrow'&gt;→&lt;/span&gt;" href="https://configurator.tolf.is/?lang=lv">Atvērt konfiguratoru <span class='arrow'>→</span></a></article>
-<article class="card smart-dns-card" data-smart-dns-card><div class="product-heading"><h3 class="product-title"><span>TOLF</span><span>Smart DNS</span></h3></div><p data-en="Encrypted DNS with automatic regional routing, personal devices and TOLF-managed settings." data-lv="Šifrēts DNS ar automātisku reģionālo maršrutēšanu, personīgajām ierīcēm un TOLF pārvaldītiem iestatījumiem." data-ru="Зашифрованный DNS с автоматической региональной маршрутизацией, персональными устройствами и настройками TOLF.">Šifrēts DNS ar automātisku reģionālo maršrutēšanu, personīgajām ierīcēm un TOLF pārvaldītiem iestatījumiem.</p><span class="smart-dns-requirement" data-en="TOLF account required" data-lv="Nepieciešams TOLF konts" data-ru="Требуется аккаунт TOLF">Nepieciešams TOLF konts</span><a class="card-link smart-dns-link" data-smart-dns-link data-en="Open Smart DNS &lt;span class='arrow'&gt;→&lt;/span&gt;" data-lv="Atvērt Smart DNS &lt;span class='arrow'&gt;→&lt;/span&gt;" data-ru="Открыть Smart DNS &lt;span class='arrow'&gt;→&lt;/span&gt;" href="#" aria-disabled="true" tabindex="-1">Atvērt Smart DNS <span class='arrow'>→</span></a></article>
-</div>
-</div>
-</section>
-<section class="section" id="supported-systems">
-<div class="shell">
-<div class="supported-panel">
-<div class="supported-head">
-<h2 data-en="Supported systems" data-lv="Atbalstītās sistēmas" data-ru="Поддерживаемые системы">Atbalstītās sistēmas</h2>
-<p data-en="TOLF products are built for the operating systems you already use." data-lv="TOLF produkti ir veidoti operētājsistēmām, kuras jūs jau izmantojat." data-ru="Продукты TOLF рассчитаны на операционные системы, которыми вы уже пользуетесь.">TOLF produkti ir veidoti operētājsistēmām, kuras jūs jau izmantojat.</p>
-</div>
-<div class="supported-os" aria-label="Atbalstītās operētājsistēmas">
-<div>iOS</div>
-<div>iPadOS</div>
-<div>Android</div>
-<div>Windows</div>
-</div>
-<p class="supported-note" data-en="Availability and minimum OS versions vary by product." data-lv="Pieejamība un minimālā operētājsistēmas versija ir atkarīga no produkta." data-ru="Доступность и минимальная версия ОС зависят от конкретного продукта.">Pieejamība un minimālā operētājsistēmas versija ir atkarīga no produkta.</p>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="shell">
-<div class="section-heading"><h2 data-en="Coming next" data-lv="Drīzumā" data-ru="Дальше">Drīzumā</h2><p data-en="Services currently being prepared for the TOLF suite." data-lv="Pakalpojumi, kas pašlaik tiek gatavoti TOLF komplektam." data-ru="Сервисы, которые готовятся к включению в TOLF.">Pakalpojumi, kas pašlaik tiek gatavoti TOLF komplektam.</p></div>
-<div class="coming-grid">
-<article class="coming-card"><span class="coming-badge" data-en="In development" data-lv="Izstrādē" data-ru="В разработке">Izstrādē</span><h3 data-en="Private Network" data-lv="Private Network" data-ru="Private Network">Private Network</h3><p data-en="Connect your computers and mobile devices into one private network." data-lv="Apvienojiet datorus un mobilās ierīces vienā privātā tīklā." data-ru="Объединяйте компьютеры и мобильные устройства в одну частную сеть.">Apvienojiet datorus un mobilās ierīces vienā privātā tīklā.</p></article>
-<article class="coming-card"><span class="coming-badge" data-en="In development" data-lv="Izstrādē" data-ru="В разработке">Izstrādē</span><h3 data-en="Remote Access" data-lv="Remote Access" data-ru="Remote Access">Remote Access</h3><p data-en="Reach your computers securely without exposing remote desktop services to the internet." data-lv="Droši piekļūstiet saviem datoriem, neatverot attālās darbvirsmas pakalpojumus internetam." data-ru="Безопасный доступ к своим компьютерам без публикации удалённого рабочего стола в интернете.">Droši piekļūstiet saviem datoriem, neatverot attālās darbvirsmas pakalpojumus internetam.</p></article>
-</div>
-</div>
-</section>
+<header class="topbar"><div class="shell chrome-shell topbar-inner">
+ <a class="brand" id="brand-link" href="/lv/" aria-label="TOLF sākumlapa"><img class="brand-mark" src="/tolf-logo-star.svg" alt="" aria-hidden="true">TOLF</a>
+ <p class="freedom-motto" lang="en"><img src="/assets/tolf-freedom-signature.svg" alt="Tolf is freedom" width="2072" height="600"></p>
+ <div class="top-actions"><nav class="languages tolf-language language" aria-label="Valoda"><a id="lang-en" href="/en/" data-lang="en" lang="en" hreflang="en">EN</a><a id="lang-ru" href="/ru/" data-lang="ru" lang="ru" hreflang="ru">RU</a><a id="lang-lv" href="/lv/" data-lang="lv" lang="lv" hreflang="lv" class="active" aria-current="page">LV</a></nav><a class="account-link" data-route="account-signin" href="https://vpn.tolf.is/auth/?mode=signin&amp;next=account&amp;from=project&amp;lang=lv" data-en="My account" data-ru="Мой аккаунт" data-lv="Mans konts">Mans konts</a>
+ <span id="client" hidden></span>
+ <button type="button" class="account-link" id="logout" data-en="Sign out" data-ru="Выйти" data-lv="Iziet" hidden>Iziet</button>
+ </div>
+</div></header>
+<main class="shell project-main">
+ <section class="intro" aria-labelledby="project-title">
+  <div class="identity-intro">
+   <div class="identity-copy"><h1 id="project-title" data-en="TOLF Network Suite" data-ru="TOLF Network Suite" data-lv="TOLF Network Suite">TOLF Network Suite</h1><p class="lead" data-en="Internet on your terms" data-ru="Интернет по вашим правилам" data-lv="Internets pēc jūsu noteikumiem">Internets pēc jūsu noteikumiem</p></div>
+   <div class="identity-emblem"><img src="/tolf-logo-star.svg" alt="" aria-hidden="true" width="84" height="84"></div>
+  </div>
+ </section>
+ <section class="products" aria-label="TOLF komponenti">
+  <article class="product vpn" aria-labelledby="vpn-title">
+   <div class="product-heading"><span class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h5v5H4zM15 14h5v5h-5zM15 3h5v5h-5zM6.5 10v6.5H15M9 7.5h3.5v-2H15"></path></svg></span><h2 id="vpn-title">VPN</h2></div>
+   <p class="product-summary" data-en="Open websites from different countries at once. TOLF picks a route for each site." data-ru="Открывайте сайты разных стран одновременно. TOLF сам выбирает маршрут для каждого." data-lv="Atveriet dažādu valstu vietnes vienlaikus. TOLF katrai izvēlas savu maršrutu.">Atveriet dažādu valstu vietnes vienlaikus. TOLF katrai izvēlas savu maršrutu.</p>
+   <ul class="features"><li data-en="Via VPN or directly" data-ru="Через VPN или напрямую" data-lv="Caur VPN vai tieši">Caur VPN vai tieši</li><li data-en="Gigabytes without a monthly subscription" data-ru="Гигабайты без ежемесячной подписки" data-lv="Gigabaiti bez ikmēneša abonēšanas">Gigabaiti bez ikmēneša abonēšanas</li><li data-en="Your paid traffic balance never expires" data-ru="Оплаченный остаток не сгорает" data-lv="Apmaksāto datu atlikumam nav termiņa">Apmaksāto datu atlikumam nav termiņa</li></ul>
+   <p class="product-note" data-en="Try 1 GB without a card, once per account." data-ru="Пробный пакет 1 ГБ без карты, один раз на аккаунт." data-lv="Izmēģiniet 1 GB bez kartes, vienu reizi katram kontam.">Izmēģiniet 1 GB bez kartes, vienu reizi katram kontam.</p>
+   <a class="product-action primary" data-route="vpn" href="https://vpn.tolf.is/?lang=lv"><span data-en="Open VPN" data-ru="Открыть VPN" data-lv="Atvērt VPN">Atvērt VPN</span><span aria-hidden="true">→</span></a>
+  </article>
+  <article class="product dns" aria-labelledby="dns-title">
+   <div class="product-heading"><span class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"></path></svg></span><h2 id="dns-title">Smart DNS</h2></div>
+   <p class="product-summary" data-en="Encrypted DNS with DNS paths selected through repeated measurements." data-ru="Зашифрованный DNS с подбором DNS-маршрута по повторным измерениям." data-lv="Šifrēts DNS ar DNS maršrutu izvēli pēc atkārtotiem mērījumiem.">Šifrēts DNS ar DNS maršrutu izvēli pēc atkārtotiem mērījumiem.</p>
+   <ul class="features"><li data-en="Encrypted DNS queries" data-ru="Шифрование DNS-запросов" data-lv="DNS vaicājumu šifrēšana">DNS vaicājumu šifrēšana</li><li data-en="Domain processing rules" data-ru="Правила обработки доменов" data-lv="Domēnu apstrādes noteikumi">Domēnu apstrādes noteikumi</li><li data-en="Personal DNS for your devices" data-ru="Персональный DNS для устройств" data-lv="Personīgais DNS jūsu ierīcēm">Personīgais DNS jūsu ierīcēm</li></ul>
+   <p class="product-note" data-en="Included while you have paid VPN traffic remaining. Does not replace a VPN." data-ru="Включён, пока есть оплаченный VPN-трафик. Не заменяет VPN." data-lv="Iekļauts, kamēr ir apmaksāto VPN datu atlikums. Neaizstāj VPN.">Iekļauts, kamēr ir apmaksāto VPN datu atlikums. Neaizstāj VPN.</p>
+   <a class="product-action" data-route="dns" href="https://smartdns.tolf.is/?lang=lv"><span data-en="Open Smart DNS" data-ru="Открыть Smart DNS" data-lv="Atvērt Smart DNS">Atvērt Smart DNS</span><span aria-hidden="true">→</span></a>
+  </article>
+  <article class="product configurator" aria-labelledby="config-title">
+   <div class="product-heading"><span class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3"></circle><circle cx="15" cy="17" r="3"></circle></svg></span><h2 id="config-title" data-en="Configurator" data-ru="Конфигуратор" data-lv="Konfigurators">Konfigurators</h2></div>
+   <p class="product-summary" data-en="Turn your own connection settings into a profile for your device." data-ru="Ваши параметры подключения превращаются в готовый профиль для устройства." data-lv="Pārvērtiet savus savienojuma iestatījumus gatavā profilā savai ierīcei.">Pārvērtiet savus savienojuma iestatījumus gatavā profilā savai ierīcei.</p>
+   <ul class="features"><li data-en="Create VPN and DNS profiles" data-ru="Создание профилей VPN и DNS" data-lv="VPN un DNS profilu izveide">VPN un DNS profilu izveide</li><li data-en="Works directly in your browser" data-ru="Работает прямо в браузере" data-lv="Darbojas tieši pārlūkā">Darbojas tieši pārlūkā</li><li data-en="Free, with no registration" data-ru="Бесплатно, без регистрации" data-lv="Bez maksas un reģistrācijas">Bez maksas un reģistrācijas</li></ul>
+   <p class="product-note" data-en="For your own servers and chosen DNS providers." data-ru="Для своих серверов и выбранных DNS-провайдеров." data-lv="Saviem serveriem un izvēlētajiem DNS pakalpojumiem.">Saviem serveriem un izvēlētajiem DNS pakalpojumiem.</p>
+   <a class="product-action" data-route="configurator" href="https://configurator.tolf.is/?lang=lv"><span data-en="Create your profile" data-ru="Создать свой профиль" data-lv="Veidot savu profilu">Veidot savu profilu</span><span aria-hidden="true">→</span></a>
+  </article>
+ </section>
 </main>
-<footer><div class="shell footer-inner"><div>© <span id="year"></span> TOLF SIA</div><nav aria-label="Saites" class="footer-links"><a href="https://vpn.tolf.is/lv/" data-vpn-overview>VPN ar maksu par datu apjomu</a><a data-en="Privacy" data-lv="Privātums" data-route="privacy" data-ru="Конфиденциальность" href="https://vpn.tolf.is/lv/privacy.html">Privātums</a><a data-en="User agreement" data-lv="Lietotāja līgums" data-route="terms" data-ru="Пользовательское соглашение" href="https://vpn.tolf.is/lv/terms.html">Lietotāja līgums</a><a data-en="Contact" data-lv="Kontakti" data-route="contact" data-ru="Контакты" href="https://vpn.tolf.is/lv/contact.html">Kontakti</a><a href="/lv/why-tolf.html" data-why-link data-en="Why TOLF?" data-ru="Почему TOLF?" data-lv="Kāpēc TOLF?">Kāpēc TOLF?</a><a data-guides-link href="https://vpn.tolf.is/lv/guides/" data-en="Guides" data-ru="Инструкции" data-lv="Instrukcijas">Instrukcijas</a><a href="/lv/architecture.html" data-architecture-link data-en="Architecture" data-ru="Архитектура" data-lv="Arhitektūra">Arhitektūra</a><a href="/lv/sitemap.html" data-sitemap-link data-en="Sitemap" data-ru="Карта сайта" data-lv="Vietnes karte">Vietnes karte</a></nav></div></footer>
-<script defer src="/passkey-session-label.20260917-1.js"></script>
-<script defer src="/app.js?v=country-20261216"></script>
-<script defer src="/account-state.js?v=header-row-up11-20261215"></script>
-<script defer src="/chatwoot-support.js?v=persistent-notice-20261109"></script>
-</body>
-</html>
+<footer class="sticky-footer"><div class="shell chrome-shell footer-inner has-footer-menu">
+ <div class="copyright">© <span id="year">2026</span> TOLF SIA</div>
+ <button type="button" class="footer-menu-toggle" aria-expanded="false" aria-controls="footer-links" data-en="Menu" data-ru="Меню" data-lv="Izvēlne">Izvēlne</button>
+ <nav class="footer-links" id="footer-links" aria-label="Saites"><a data-route="privacy" data-en="Privacy" data-ru="Конфиденциальность" data-lv="Privātums" href="https://vpn.tolf.is/lv/privacy.html">Privātums</a><a data-route="terms" data-en="User agreement" data-ru="Пользовательское соглашение" data-lv="Lietotāja līgums" href="https://vpn.tolf.is/lv/terms.html">Lietotāja līgums</a><a data-route="contact" data-en="Contact" data-ru="Контакты" data-lv="Kontakti" href="https://vpn.tolf.is/lv/contact.html">Kontakti</a><a data-why-link data-en="Why TOLF?" data-ru="Почему TOLF?" data-lv="Kāpēc TOLF?" href="/lv/why-tolf.html">Kāpēc TOLF?</a><a data-guides-link data-en="Guides" data-ru="Инструкции" data-lv="Instrukcijas" href="https://vpn.tolf.is/lv/guides/">Instrukcijas</a><a data-architecture-link data-en="Architecture" data-ru="Архитектура" data-lv="Arhitektūra" href="/lv/architecture.html">Arhitektūra</a><a data-sitemap-link data-en="Sitemap" data-ru="Карта сайта" data-lv="Vietnes karte" href="/lv/sitemap.html">Vietnes karte</a></nav>
+</div></footer>
+
+</body></html>

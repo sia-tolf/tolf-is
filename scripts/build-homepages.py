@@ -17,18 +17,19 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("en", "ru", "lv")
 VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 ROUTES = {
-    "vpn": "https://vpn.tolf.is/auth/?mode=signup&next=vpn",
+    "vpn": "https://vpn.tolf.is/",
+    "dns": "https://smartdns.tolf.is/",
     "configurator": "https://configurator.tolf.is/",
-    "account-signin": "https://vpn.tolf.is/auth/?mode=signin&next=home",
+    "account-signin": "https://vpn.tolf.is/auth/?mode=signin&next=account&from=project",
     "account-create": "https://vpn.tolf.is/auth/?mode=signup&next=home",
     "privacy": "https://vpn.tolf.is/privacy.html",
     "terms": "https://vpn.tolf.is/terms.html",
     "contact": "https://vpn.tolf.is/contact.html",
 }
 LABELS = {
-    "en": {"home": "TOLF home", "language": "Language", "systems": "Supported operating systems", "footer": "Footer", "overview": "VPN billed by traffic", "locale": "en_GB"},
-    "ru": {"home": "Главная TOLF", "language": "Язык", "systems": "Поддерживаемые операционные системы", "footer": "Ссылки", "overview": "VPN с оплатой за трафик", "locale": "ru_RU"},
-    "lv": {"home": "TOLF sākumlapa", "language": "Valoda", "systems": "Atbalstītās operētājsistēmas", "footer": "Saites", "overview": "VPN ar maksu par datu apjomu", "locale": "lv_LV"},
+    "en": {"components": "TOLF components", "home": "TOLF home", "language": "Language", "systems": "Supported operating systems", "footer": "Footer", "overview": "VPN billed by traffic", "locale": "en_GB"},
+    "ru": {"components": "Компоненты TOLF", "home": "Главная TOLF", "language": "Язык", "systems": "Поддерживаемые операционные системы", "footer": "Ссылки", "overview": "VPN с оплатой за трафик", "locale": "ru_RU"},
+    "lv": {"components": "TOLF komponenti", "home": "TOLF sākumlapa", "language": "Valoda", "systems": "Atbalstītās operētājsistēmas", "footer": "Saites", "overview": "VPN ar maksu par datu apjomu", "locale": "lv_LV"},
 }
 
 
@@ -81,7 +82,7 @@ class HomepageParser(HTMLParser):
             updated = updated.replace('href="/"', f'href="/{self.language}/"')
         if attrs.get("id") == f"lang-{self.language}":
             updated = updated[:-1] + ' class="active" aria-current="page">'
-        for original, key in [("TOLF home", "home"), ("Language", "language"), ("Supported operating systems", "systems"), ("Footer", "footer")]:
+        for original, key in [("TOLF home", "home"), ("Language", "language"), ("TOLF components", "components"), ("Supported operating systems", "systems"), ("Footer", "footer")]:
             updated = updated.replace(f'aria-label="{original}"', f'aria-label="{LABELS[self.language][key]}"')
         if updated != opening:
             self.edits.append((start, start + len(opening), updated))

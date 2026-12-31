@@ -81,38 +81,5 @@
     if (e.key === 'Escape' && footer.classList.contains('menu-open')) { menuOpen(false); menu.focus(); }
   });
   document.addEventListener('click', e => { if (!footer.contains(e.target)) menuOpen(false); });
-  const account = document.querySelector('[data-route="account-signin"]');
-  const signIn = account.href;
-  const logout = document.getElementById('logout');
-  const client = document.getElementById('client');
-  let run = 0;
-  async function updateAccount() {
-    const n = ++run;
-    let user;
-    try {
-      const response = await fetch(api + '/me', {credentials:'include',cache:'no-store'});
-      if (response.ok) user = await response.json();
-    } catch {}
-    if (run !== n) return;
-    const active = Boolean(user && user.authenticated !== false);
-    account.href = active ? 'https://vpn.tolf.is/account/?lang=' + lang : signIn;
-    logout.hidden = !active;
-    client.hidden = !(active && Number.isSafeInteger(user.number));
-    client.textContent = client.hidden ? '' : [user.username, '#' + user.number].filter(Boolean).join(' ');
-    account.title = client.textContent;
-  }
-  logout.onclick = async () => {
-    logout.disabled = true;
-    try {
-      const r = await fetch(api + '/logout', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'});
-      if (r.ok || r.status === 401) { window.$chatwoot?.reset(); location.reload(); return; }
-      throw new Error();
-    } catch {
-      logout.disabled = false;
-      alert({ru:'Не удалось выйти. Повторите попытку.',en:'Sign-out failed. Try again.',lv:'Neizdevās iziet. Mēģiniet vēlreiz.'}[lang]);
-    }
-  };
-  updateAccount();
-  window.addEventListener('pageshow', e => { if (e.persisted) updateAccount(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAccount(); });
+  window.TolfAccountEntry.start();
 })();

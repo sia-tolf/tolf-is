@@ -1,5 +1,23 @@
 (() => {
   'use strict';
+  // The support provider accepts embedding on the project domain only.
+  // A separate tab lets the caller keep its setup form open.
+  if (location.hash === '#support') {
+    const fallback = setTimeout(() => {
+      if (location.hash === '#support') {
+        location.replace('https://vpn.tolf.is/' + document.documentElement.lang + '/contact.html');
+      }
+    }, 12000);
+    window.addEventListener('chatwoot:ready', () => {
+      if (location.hash !== '#support') return;
+      requestAnimationFrame(() => {
+        if (typeof window.$chatwoot?.toggle !== 'function') return;
+        window.$chatwoot.toggle('open');
+        clearTimeout(fallback);
+        history.replaceState(history.state, '', location.pathname + location.search);
+      });
+    }, {once:true});
+  }
   const api = 'https://api.tolf.is';
   const lang = document.documentElement.lang;
   const url = new URL(location.href);

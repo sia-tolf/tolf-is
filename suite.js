@@ -76,6 +76,26 @@
     footer.classList.toggle('menu-open', open);
     menu.setAttribute('aria-expanded', String(open));
   }
+  const links = document.getElementById('footer-links');
+  function fitFooter() {
+    // Measure the actual labels, including the browser's font and text scaling.
+    if (footer.clientWidth > 700) {
+      footer.classList.remove('has-footer-menu');
+      for (const size of ['normal', 'medium', 'compact']) {
+        footer.dataset.row = size;
+        if (links.scrollWidth <= links.clientWidth) {
+          menuOpen(false);
+          return;
+        }
+      }
+    }
+    delete footer.dataset.row;
+    footer.classList.add('has-footer-menu');
+  }
+  fitFooter();
+  if (window.ResizeObserver) new ResizeObserver(fitFooter).observe(footer.parentElement);
+  else window.addEventListener('resize', fitFooter);
+  document.fonts?.ready.then(fitFooter);
   menu.onclick = () => menuOpen(!footer.classList.contains('menu-open'));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && footer.classList.contains('menu-open')) { menuOpen(false); menu.focus(); }

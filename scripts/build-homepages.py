@@ -20,7 +20,7 @@ ROUTES = {
     "vpn": "https://vpn.tolf.is/",
     "dns": "https://smartdns.tolf.is/",
     "configurator": "https://configurator.tolf.is/",
-    "account-signin": "https://vpn.tolf.is/auth/?mode=signin&method=password&next=home&from=project",
+    "account-signin": "https://vpn.tolf.is/auth/?mode=choose&method=password&next=home&from=project",
     "account-create": "https://vpn.tolf.is/auth/?mode=signup&next=home",
     "privacy": "https://vpn.tolf.is/privacy.html",
     "terms": "https://vpn.tolf.is/terms.html",
